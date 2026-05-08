@@ -1,0 +1,678 @@
+{
+  "sprite_dir": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files",
+  "tile_count": 112,
+  "tiles": {
+    "0x00": {
+      "exists": true,
+      "image_file": "Floor.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Floor.png",
+      "tile_name": "Floor"
+    },
+    "0x01": {
+      "exists": true,
+      "image_file": "Wall.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Wall.png",
+      "tile_name": "Wall"
+    },
+    "0x02": {
+      "exists": true,
+      "image_file": "Computer_chip.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Computer_chip.png",
+      "tile_name": "Computer Chip"
+    },
+    "0x03": {
+      "exists": true,
+      "image_file": "Water.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Water.png",
+      "tile_name": "Water"
+    },
+    "0x04": {
+      "exists": true,
+      "image_file": "Fire.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Fire.png",
+      "tile_name": "Fire"
+    },
+    "0x05": {
+      "exists": true,
+      "image_file": "Invisible_wall.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Invisible_wall.png",
+      "tile_name": "Invisible Wall"
+    },
+    "0x06": {
+      "exists": true,
+      "image_file": "Thin_wall_N.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Thin_wall_N.png",
+      "tile_name": "Thin Wall (N)"
+    },
+    "0x07": {
+      "exists": true,
+      "image_file": "Thin_wall_W.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Thin_wall_W.png",
+      "tile_name": "Thin Wall (W)"
+    },
+    "0x08": {
+      "exists": true,
+      "image_file": "Thin_wall_S.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Thin_wall_S.png",
+      "tile_name": "Thin Wall (S)"
+    },
+    "0x09": {
+      "exists": true,
+      "image_file": "Thin_wall_E.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Thin_wall_E.png",
+      "tile_name": "Thin Wall (E)"
+    },
+    "0x0A": {
+      "exists": true,
+      "image_file": "Block.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Block.png",
+      "tile_name": "Dirt Block"
+    },
+    "0x0B": {
+      "exists": true,
+      "image_file": "Dirt.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Dirt.png",
+      "tile_name": "Dirt"
+    },
+    "0x0C": {
+      "exists": true,
+      "image_file": "Ice.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Ice.png",
+      "tile_name": "Ice"
+    },
+    "0x0D": {
+      "exists": true,
+      "image_file": "Force_floor_S.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Force_floor_S.png",
+      "tile_name": "Force Floor (S)"
+    },
+    "0x0E": {
+      "exists": true,
+      "image_file": "Clone_block_N.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Clone_block_N.png",
+      "tile_name": "Clone Block (N)"
+    },
+    "0x0F": {
+      "exists": true,
+      "image_file": "Clone_block_W.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Clone_block_W.png",
+      "tile_name": "Clone Block (W)"
+    },
+    "0x10": {
+      "exists": true,
+      "image_file": "Wall.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Wall.png",
+      "tile_name": "Wall"
+    },
+    "0x11": {
+      "exists": true,
+      "image_file": "Clone_block_S.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Clone_block_S.png",
+      "tile_name": "Clone Block (S)"
+    },
+    "0x12": {
+      "exists": true,
+      "image_file": "Force_floor_N.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Force_floor_N.png",
+      "tile_name": "Force Floor (N)"
+    },
+    "0x13": {
+      "exists": true,
+      "image_file": "Force_floor_E.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Force_floor_E.png",
+      "tile_name": "Force Floor (E)"
+    },
+    "0x14": {
+      "exists": true,
+      "image_file": "Force_floor_W.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Force_floor_W.png",
+      "tile_name": "Force Floor (W)"
+    },
+    "0x15": {
+      "exists": true,
+      "image_file": "Exit.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Exit.png",
+      "tile_name": "Exit"
+    },
+    "0x16": {
+      "exists": true,
+      "image_file": "Blue_lock.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Blue_lock.png",
+      "tile_name": "Blue Lock"
+    },
+    "0x17": {
+      "exists": true,
+      "image_file": "Red_lock.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Red_lock.png",
+      "tile_name": "Red Lock"
+    },
+    "0x18": {
+      "exists": true,
+      "image_file": "Green_lock.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Green_lock.png",
+      "tile_name": "Green Lock"
+    },
+    "0x19": {
+      "exists": true,
+      "image_file": "Yellow_lock.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Yellow_lock.png",
+      "tile_name": "Yellow Lock"
+    },
+    "0x1A": {
+      "exists": true,
+      "image_file": "Ice_NW.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Ice_NW.png",
+      "tile_name": "Ice Corner (NW)"
+    },
+    "0x1B": {
+      "exists": true,
+      "image_file": "Ice_NE.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Ice_NE.png",
+      "tile_name": "Ice Corner (NE)"
+    },
+    "0x1C": {
+      "exists": true,
+      "image_file": "Ice_SE.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Ice_SE.png",
+      "tile_name": "Ice Corner (SE)"
+    },
+    "0x1D": {
+      "exists": true,
+      "image_file": "Ice_SW.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Ice_SW.png",
+      "tile_name": "Ice Corner (SW)"
+    },
+    "0x1E": {
+      "exists": true,
+      "image_file": "Blue_wall.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Blue_wall.png",
+      "tile_name": "Fake Blue Wall"
+    },
+    "0x1F": {
+      "exists": true,
+      "image_file": "Blue_wall.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Blue_wall.png",
+      "tile_name": "Real Blue Wall"
+    },
+    "0x20": {
+      "exists": true,
+      "image_file": "Computer_chip.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Computer_chip.png",
+      "tile_name": "Computer Chip"
+    },
+    "0x21": {
+      "exists": true,
+      "image_file": "Socket.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Socket.png",
+      "tile_name": "Socket"
+    },
+    "0x22": {
+      "exists": true,
+      "image_file": "Socket.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Socket.png",
+      "tile_name": "Socket"
+    },
+    "0x23": {
+      "exists": true,
+      "image_file": "Green_button.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Green_button.png",
+      "tile_name": "Green Button"
+    },
+    "0x24": {
+      "exists": true,
+      "image_file": "Red_button.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Red_button.png",
+      "tile_name": "Red Button"
+    },
+    "0x25": {
+      "exists": true,
+      "image_file": "Toggle_wall_Closed.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Toggle_wall_Closed.png",
+      "tile_name": "Toggle Wall (Closed)"
+    },
+    "0x26": {
+      "exists": true,
+      "image_file": "Toggle_wall_Open.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Toggle_wall_Open.png",
+      "tile_name": "Toggle Wall (Open)"
+    },
+    "0x27": {
+      "exists": true,
+      "image_file": "Brown_button.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Brown_button.png",
+      "tile_name": "Brown Button"
+    },
+    "0x28": {
+      "exists": true,
+      "image_file": "Teleport.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Teleport.png",
+      "tile_name": "Teleport"
+    },
+    "0x29": {
+      "exists": true,
+      "image_file": "Bomb.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Bomb.png",
+      "tile_name": "Bomb"
+    },
+    "0x2A": {
+      "exists": true,
+      "image_file": "Bomb.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Bomb.png",
+      "tile_name": "Bomb"
+    },
+    "0x2B": {
+      "exists": true,
+      "image_file": "Trap.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Trap.png",
+      "tile_name": "Trap"
+    },
+    "0x2C": {
+      "exists": true,
+      "image_file": "Hidden_wall.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Hidden_wall.png",
+      "tile_name": "Hidden Wall"
+    },
+    "0x2D": {
+      "exists": true,
+      "image_file": "Gravel.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Gravel.png",
+      "tile_name": "Gravel"
+    },
+    "0x2E": {
+      "exists": true,
+      "image_file": "Recessed_wall.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Recessed_wall.png",
+      "tile_name": "Recessed Wall"
+    },
+    "0x2F": {
+      "exists": true,
+      "image_file": "Hint.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Hint.png",
+      "tile_name": "Hint"
+    },
+    "0x30": {
+      "exists": true,
+      "image_file": "Water.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Water.png",
+      "tile_name": "Water"
+    },
+    "0x31": {
+      "exists": true,
+      "image_file": "Green_button.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Green_button.png",
+      "tile_name": "Green Button"
+    },
+    "0x32": {
+      "exists": true,
+      "image_file": "Red_button.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Red_button.png",
+      "tile_name": "Red Button"
+    },
+    "0x33": {
+      "exists": true,
+      "image_file": "Drowned_Chip.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Drowned_Chip.png",
+      "tile_name": "Drowned Chip"
+    },
+    "0x34": {
+      "exists": true,
+      "image_file": "Burned_Chip.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Burned_Chip.png",
+      "tile_name": "Burned Chip"
+    },
+    "0x35": {
+      "exists": true,
+      "image_file": "Drowned_Chip.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Drowned_Chip.png",
+      "tile_name": "Drowned Chip"
+    },
+    "0x36": {
+      "exists": true,
+      "image_file": "Recessed_wall.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Recessed_wall.png",
+      "tile_name": "Recessed Wall"
+    },
+    "0x37": {
+      "exists": true,
+      "image_file": "Hint.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Hint.png",
+      "tile_name": "Hint"
+    },
+    "0x38": {
+      "exists": true,
+      "image_file": "Bomb.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Bomb.png",
+      "tile_name": "Bomb"
+    },
+    "0x39": {
+      "exists": true,
+      "image_file": "Exit2.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Exit2.png",
+      "tile_name": "Fake Exit"
+    },
+    "0x3A": {
+      "exists": true,
+      "image_file": "Exit3.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Exit3.png",
+      "tile_name": "Fake Exit"
+    },
+    "0x3B": {
+      "exists": true,
+      "image_file": "Exit2.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Exit2.png",
+      "tile_name": "Fake Exit"
+    },
+    "0x3C": {
+      "exists": true,
+      "image_file": "Swimming_Chip_N.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Swimming_Chip_N.png",
+      "tile_name": "Swimming Chip (N)"
+    },
+    "0x3D": {
+      "exists": true,
+      "image_file": "Swimming_Chip_W.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Swimming_Chip_W.png",
+      "tile_name": "Swimming Chip (W)"
+    },
+    "0x3E": {
+      "exists": true,
+      "image_file": "Swimming_Chip_S.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Swimming_Chip_S.png",
+      "tile_name": "Swimming Chip (S)"
+    },
+    "0x3F": {
+      "exists": true,
+      "image_file": "Swimming_Chip_E.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Swimming_Chip_E.png",
+      "tile_name": "Swimming Chip (E)"
+    },
+    "0x40": {
+      "exists": true,
+      "image_file": "Bug_N.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Bug_N.png",
+      "tile_name": "Bug (N)"
+    },
+    "0x41": {
+      "exists": true,
+      "image_file": "Bug_W.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Bug_W.png",
+      "tile_name": "Bug (W)"
+    },
+    "0x42": {
+      "exists": true,
+      "image_file": "Bug_S.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Bug_S.png",
+      "tile_name": "Bug (S)"
+    },
+    "0x43": {
+      "exists": true,
+      "image_file": "Bug_E.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Bug_E.png",
+      "tile_name": "Bug (E)"
+    },
+    "0x44": {
+      "exists": true,
+      "image_file": "Fireball.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Fireball.png",
+      "tile_name": "Fireball (N)"
+    },
+    "0x45": {
+      "exists": true,
+      "image_file": "Fireball.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Fireball.png",
+      "tile_name": "Fireball (W)"
+    },
+    "0x46": {
+      "exists": true,
+      "image_file": "Fireball.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Fireball.png",
+      "tile_name": "Fireball (S)"
+    },
+    "0x47": {
+      "exists": true,
+      "image_file": "Fireball.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Fireball.png",
+      "tile_name": "Fireball (E)"
+    },
+    "0x48": {
+      "exists": true,
+      "image_file": "Pink_ball.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Pink_ball.png",
+      "tile_name": "Pink Ball (N)"
+    },
+    "0x49": {
+      "exists": true,
+      "image_file": "Pink_ball.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Pink_ball.png",
+      "tile_name": "Pink Ball (W)"
+    },
+    "0x4A": {
+      "exists": true,
+      "image_file": "Pink_ball.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Pink_ball.png",
+      "tile_name": "Pink Ball (S)"
+    },
+    "0x4B": {
+      "exists": true,
+      "image_file": "Pink_ball.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Pink_ball.png",
+      "tile_name": "Pink Ball (E)"
+    },
+    "0x4C": {
+      "exists": true,
+      "image_file": "Tank_N.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Tank_N.png",
+      "tile_name": "Tank (N)"
+    },
+    "0x4D": {
+      "exists": true,
+      "image_file": "Tank_W.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Tank_W.png",
+      "tile_name": "Tank (W)"
+    },
+    "0x4E": {
+      "exists": true,
+      "image_file": "Tank_S.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Tank_S.png",
+      "tile_name": "Tank (S)"
+    },
+    "0x4F": {
+      "exists": true,
+      "image_file": "Tank_E.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Tank_E.png",
+      "tile_name": "Tank (E)"
+    },
+    "0x50": {
+      "exists": true,
+      "image_file": "Glider_N.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Glider_N.png",
+      "tile_name": "Glider (N)"
+    },
+    "0x51": {
+      "exists": true,
+      "image_file": "Glider_W.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Glider_W.png",
+      "tile_name": "Glider (W)"
+    },
+    "0x52": {
+      "exists": true,
+      "image_file": "Glider_S.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Glider_S.png",
+      "tile_name": "Glider (S)"
+    },
+    "0x53": {
+      "exists": true,
+      "image_file": "Glider_E.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Glider_E.png",
+      "tile_name": "Glider (E)"
+    },
+    "0x54": {
+      "exists": true,
+      "image_file": "Teeth_N.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Teeth_N.png",
+      "tile_name": "Teeth (N)"
+    },
+    "0x55": {
+      "exists": true,
+      "image_file": "Teeth_W.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Teeth_W.png",
+      "tile_name": "Teeth (W)"
+    },
+    "0x56": {
+      "exists": true,
+      "image_file": "Teeth_S.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Teeth_S.png",
+      "tile_name": "Teeth (S)"
+    },
+    "0x57": {
+      "exists": true,
+      "image_file": "Teeth_E.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Teeth_E.png",
+      "tile_name": "Teeth (E)"
+    },
+    "0x58": {
+      "exists": true,
+      "image_file": "Walker_NS.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Walker_NS.png",
+      "tile_name": "Walker (N)"
+    },
+    "0x59": {
+      "exists": true,
+      "image_file": "Walker_WE.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Walker_WE.png",
+      "tile_name": "Walker (W)"
+    },
+    "0x5A": {
+      "exists": true,
+      "image_file": "Walker_NS.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Walker_NS.png",
+      "tile_name": "Walker (S)"
+    },
+    "0x5B": {
+      "exists": true,
+      "image_file": "Walker_WE.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Walker_WE.png",
+      "tile_name": "Walker (E)"
+    },
+    "0x5C": {
+      "exists": true,
+      "image_file": "Blob.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Blob.png",
+      "tile_name": "Blob (N)"
+    },
+    "0x5D": {
+      "exists": true,
+      "image_file": "Blob.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Blob.png",
+      "tile_name": "Blob (W)"
+    },
+    "0x5E": {
+      "exists": true,
+      "image_file": "Blob.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Blob.png",
+      "tile_name": "Blob (S)"
+    },
+    "0x5F": {
+      "exists": true,
+      "image_file": "Blob.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Blob.png",
+      "tile_name": "Blob (E)"
+    },
+    "0x60": {
+      "exists": true,
+      "image_file": "Paramecium_NS.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Paramecium_NS.png",
+      "tile_name": "Paramecium (N)"
+    },
+    "0x61": {
+      "exists": true,
+      "image_file": "Paramecium_WE.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Paramecium_WE.png",
+      "tile_name": "Paramecium (W)"
+    },
+    "0x62": {
+      "exists": true,
+      "image_file": "Paramecium_NS.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Paramecium_NS.png",
+      "tile_name": "Paramecium (S)"
+    },
+    "0x63": {
+      "exists": true,
+      "image_file": "Paramecium_WE.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Paramecium_WE.png",
+      "tile_name": "Paramecium (E)"
+    },
+    "0x64": {
+      "exists": true,
+      "image_file": "Blue_key.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Blue_key.png",
+      "tile_name": "Blue Key"
+    },
+    "0x65": {
+      "exists": true,
+      "image_file": "Red_key.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Red_key.png",
+      "tile_name": "Red Key"
+    },
+    "0x66": {
+      "exists": true,
+      "image_file": "Green_key.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Green_key.png",
+      "tile_name": "Green Key"
+    },
+    "0x67": {
+      "exists": true,
+      "image_file": "Yellow_key.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Yellow_key.png",
+      "tile_name": "Yellow Key"
+    },
+    "0x68": {
+      "exists": true,
+      "image_file": "Flippers.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Flippers.png",
+      "tile_name": "Flippers"
+    },
+    "0x69": {
+      "exists": true,
+      "image_file": "Fire_boots.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Fire_boots.png",
+      "tile_name": "Fire Boots"
+    },
+    "0x6A": {
+      "exists": true,
+      "image_file": "Ice_skates.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Ice_skates.png",
+      "tile_name": "Ice Skates"
+    },
+    "0x6B": {
+      "exists": true,
+      "image_file": "Suction_boots.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Suction_boots.png",
+      "tile_name": "Suction Boots"
+    },
+    "0x6C": {
+      "exists": true,
+      "image_file": "Chip_N.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Chip_N.png",
+      "tile_name": "Chip (N)"
+    },
+    "0x6D": {
+      "exists": true,
+      "image_file": "Chip_W.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Chip_W.png",
+      "tile_name": "Chip (W)"
+    },
+    "0x6E": {
+      "exists": true,
+      "image_file": "Chip_S.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Chip_S.png",
+      "tile_name": "Chip (S)"
+    },
+    "0x6F": {
+      "exists": true,
+      "image_file": "Chip_E.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Chip_E.png",
+      "tile_name": "Chip (E)"
+    }
+  }
+}
