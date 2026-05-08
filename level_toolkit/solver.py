@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 import time
+import json
 from collections import deque
 from dataclasses import asdict, dataclass
+from pathlib import Path
 from typing import Deque, Dict, List, Optional, Set, Tuple
 
 from .models import ParsedLevel, TileGraph
@@ -120,10 +122,14 @@ def solve_level_bfs_tile(level: ParsedLevel, tile_graph: TileGraph) -> SolverSta
 
 
 def solve_level_bfs_room(level: ParsedLevel, tile_graph: TileGraph) -> SolverStats:
-    start = time.perf_counter()
     model = _build_room_model(level, tile_graph)
     if model is None:
         raise RuntimeError("solver could not build a room model for this level")
+    return solve_level_bfs_room_from_model(level, model)
+
+
+def solve_level_bfs_room_from_model(level: ParsedLevel, model: Dict[str, object]) -> SolverStats:
+    start = time.perf_counter()
     start_room = model["start_room"]
     room_bit_by_id: Dict[int, int] = model["room_bit_by_id"]
     initial_state = _collect_room_items(
@@ -199,6 +205,93 @@ def build_room_solver_graph(level: ParsedLevel, tile_graph: TileGraph) -> Dict[s
         "room_bit_by_id": model["room_bit_by_id"],
         "rooms": rooms,
         "edges": edges,
+    }
+
+
+def load_tile_graph_artifact(tile_graph_json_path: Path) -> Tuple[ParsedLevel, TileGraph]:
+    """
+    Load the `tile_graph.json` artifact created by `render_level.py`.
+    """
+    raw = json.loads(tile_graph_json_path.read_text(encoding="utf-8"))
+    level_raw = raw["level"]
+    tile_raw = raw["tile_graph"]
+
+    from .models import TileNode
+
+    parsed = ParsedLevel(
+        set_id=level_raw["set_id"],
+        level_number=int(level_raw["level_number"]),
+        level_index=int(level_raw["level_index"]),
+        dat_path=level_raw.get("dat_path", ""),
+        title=level_raw.get("title", ""),
+        time_limit=int(level_raw.get("time_limit", 0)),
+        chips_required=int(level_raw.get("chips_required", 0)),
+        bottom_layer=tuple(level_raw["bottom_layer"]),
+        top_layer=tuple(level_raw["top_layer"]),
+        metadata=level_raw.get("metadata", {}),
+    )
+
+    nodes: List[TileNode] = []
+    for n in tile_raw["nodes"]:
+        nodes.append(
+            TileNode(
+                node_id=int(n["node_id"]),
+                x=int(n["x"]),
+                y=int(n["y"]),
+                bottom_tile=int(n["bottom_tile"]),
+                top_tile=int(n["top_tile"]),
+                neighbors=tuple(int(x) for x in n["neighbors"]),
+            )
+        )
+
+    tile_graph = TileGraph(
+        width=int(tile_raw["width"]),
+        height=int(tile_raw["height"]),
+        nodes=tuple(nodes),
+    )
+    return parsed, tile_graph
+
+
+def load_room_graph_artifact(room_graph_json_path: Path) -> Dict[str, object]:
+    """
+    Load the `room_graph.json` artifact created by `render_level.py` for the solver.
+    """
+    raw = json.loads(room_graph_json_path.read_text(encoding="utf-8"))
+
+    rooms_by_id: Dict[int, RoomSummary] = {
+        int(r["room_id"]): RoomSummary(
+            room_id=int(r["room_id"]),
+            tile_ids=tuple(int(x) for x in r["tile_ids"]),
+            chip_gain=int(r["chip_gain"]),
+            key_gain_blue=int(r["key_gain_blue"]),
+            key_gain_red=int(r["key_gain_red"]),
+            key_gain_green=int(r["key_gain_green"]),
+            key_gain_yellow=int(r["key_gain_yellow"]),
+            has_exit=bool(r["has_exit"]),
+        )
+        for r in raw["rooms"]
+    }
+
+    room_bit_by_id: Dict[int, int] = {int(k): int(v) for k, v in raw["room_bit_by_id"].items()}
+
+    edges_from_room: Dict[int, List[GateEdge]] = {}
+    for e in raw["edges"]:
+        edge = GateEdge(
+            gate_id=int(e["gate_id"]),
+            src_room=int(e["src_room"]),
+            dst_room=int(e["dst_room"]),
+            lock_color_idx=e["lock_color_idx"],
+            requires_socket_open=bool(e["requires_socket_open"]),
+        )
+        edges_from_room.setdefault(edge.src_room, []).append(edge)
+
+    return {
+        "start_room": int(raw["start_room"]),
+        "gate_count": int(raw["gate_count"]),
+        "key_counts": list(raw["key_counts"]),
+        "room_bit_by_id": room_bit_by_id,
+        "rooms_by_id": rooms_by_id,
+        "edges_from_room": {rid: tuple(edges) for rid, edges in edges_from_room.items()},
     }
 
 

@@ -7,7 +7,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from level_toolkit.dat_parser import DatParseError, parse_dat_level
-from level_toolkit.graph_builder import build_room_graph, build_tile_graph
+from level_toolkit.graph_builder import build_tile_graph
 from level_toolkit.level_renderer import render_level_png
 from level_toolkit.mappings import LevelDataMapping, TileImageMapping
 from level_toolkit.solver import build_room_solver_graph
@@ -61,7 +61,6 @@ def main() -> int:
         raise SystemExit(f"failed to parse {resolved}: {exc}") from exc
 
     tile_graph = build_tile_graph(parsed)
-    room_graph = build_room_graph(tile_graph)
 
     out_dir = Path(args.output) / f"{location.set_id}_{location.level_number}"
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -72,10 +71,6 @@ def main() -> int:
             "width": tile_graph.width,
             "height": tile_graph.height,
             "nodes": [asdict(node) for node in tile_graph.nodes],
-        },
-        "room_graph": {
-            "rooms": [asdict(room) for room in room_graph.rooms],
-            "room_edges": room_graph.room_edges,
         },
     }
     graph_output = out_dir / "tile_graph.json"

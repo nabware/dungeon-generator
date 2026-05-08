@@ -9,7 +9,14 @@ from pathlib import Path
 from level_toolkit.dat_parser import DatParseError, parse_dat_level
 from level_toolkit.graph_builder import build_tile_graph
 from level_toolkit.mappings import LevelDataMapping
-from level_toolkit.solver import build_room_solver_graph, solve_level_bfs_room, solve_level_bfs_tile
+from level_toolkit.solver import (
+    build_room_solver_graph,
+    load_room_graph_artifact,
+    load_tile_graph_artifact,
+    solve_level_bfs_room,
+    solve_level_bfs_room_from_model,
+    solve_level_bfs_tile,
+)
 
 
 def main() -> int:
@@ -26,7 +33,51 @@ def main() -> int:
         help="Choose room-based or tile-based solver",
     )
     parser.add_argument("--output", default="outputs", help="Output directory for stats JSON")
+    parser.add_argument(
+        "--artifacts-dir",
+        default=None,
+        help="Load tile_graph.json + room_graph.json from this directory and solve from artifacts.",
+    )
     args = parser.parse_args()
+
+    if args.artifacts_dir:
+        in_dir = Path(args.artifacts_dir)
+        tile_artifact_path = in_dir / "tile_graph.json"
+        room_artifact_path = in_dir / "room_graph.json"
+        if not tile_artifact_path.exists():
+            raise SystemExit(f"missing tile artifact: {tile_artifact_path}")
+        if not room_artifact_path.exists():
+            raise SystemExit(f"missing room artifact: {room_artifact_path}")
+
+        parsed, tile_graph = load_tile_graph_artifact(tile_artifact_path)
+        room_model = load_room_graph_artifact(room_artifact_path)
+
+        if args.solver == "tile":
+            stats = solve_level_bfs_tile(parsed, tile_graph)
+        else:
+            stats = solve_level_bfs_room_from_model(parsed, room_model)
+
+        out_dir = in_dir
+        stats_path = out_dir / "solve_stats.json"
+        stats_path.write_text(json.dumps(asdict(stats), indent=2), encoding="utf-8")
+
+        print(f"Level: {parsed.title} ({parsed.set_id}:{parsed.level_number})")
+        print(f"Solver: {stats.solver_kind}")
+        print(f"Solved: {stats.solved}")
+        print(f"Total state space (upper bound): {stats.total_state_space_upper_bound}")
+        print(f"Reachable paths: {stats.reachable_paths}")
+        print(f"Winnable paths: {stats.winnable_paths}")
+        print(f"All reachable states can still win: {stats.all_reachable_states_can_win}")
+        print(f"Shortest path length: {stats.shortest_path_length}")
+        print(f"Explored states: {stats.explored_states}")
+        print(f"Expanded states: {stats.expanded_states}")
+        print(f"Transitions checked: {stats.transitions}")
+        print(f"Max frontier: {stats.max_frontier}")
+        print(f"Winning states: {stats.winning_state_count}")
+        print(f"Dead-end states: {stats.dead_end_states}")
+        print(f"Elapsed: {stats.elapsed_ms:.3f} ms")
+        print(f"Wrote stats: {stats_path}")
+        return 0
 
     ccup_root = Path(args.ccup_root)
     mapping = LevelDataMapping(ccup_root / "level_data_mapping.json")
