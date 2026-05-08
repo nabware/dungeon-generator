@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import time
 from collections import deque
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from typing import Deque, Dict, List, Optional, Set, Tuple
 
 from .models import ParsedLevel, TileGraph
@@ -179,6 +179,27 @@ def solve_level_bfs_room(level: ParsedLevel, tile_graph: TileGraph) -> SolverSta
 
 def solve_level_bfs(level: ParsedLevel, tile_graph: TileGraph) -> SolverStats:
     return solve_level_bfs_room(level, tile_graph)
+
+
+def build_room_solver_graph(level: ParsedLevel, tile_graph: TileGraph) -> Dict[str, object]:
+    model = _build_room_model(level, tile_graph)
+    if model is None:
+        raise RuntimeError("solver could not build a room model for this level")
+
+    rooms = [asdict(model["rooms_by_id"][rid]) for rid in sorted(model["rooms_by_id"])]
+    edges: List[Dict[str, object]] = []
+    for room_id in sorted(model["edges_from_room"]):
+        for edge in model["edges_from_room"][room_id]:
+            edges.append(asdict(edge))
+
+    return {
+        "start_room": model["start_room"],
+        "gate_count": model["gate_count"],
+        "key_counts": model["key_counts"],
+        "room_bit_by_id": model["room_bit_by_id"],
+        "rooms": rooms,
+        "edges": edges,
+    }
 
 
 def _finalize_stats(

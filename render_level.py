@@ -10,6 +10,7 @@ from level_toolkit.dat_parser import DatParseError, parse_dat_level
 from level_toolkit.graph_builder import build_room_graph, build_tile_graph
 from level_toolkit.level_renderer import render_level_png
 from level_toolkit.mappings import LevelDataMapping, TileImageMapping
+from level_toolkit.solver import build_room_solver_graph
 
 
 def main() -> int:
@@ -77,8 +78,12 @@ def main() -> int:
             "room_edges": room_graph.room_edges,
         },
     }
-    graph_output = out_dir / "graph.json"
+    graph_output = out_dir / "tile_graph.json"
     graph_output.write_text(json.dumps(graph_json, indent=2), encoding="utf-8")
+    room_solver_graph_output = out_dir / "room_graph.json"
+    room_solver_graph_output.write_text(
+        json.dumps(build_room_solver_graph(parsed, tile_graph), indent=2), encoding="utf-8"
+    )
 
     tile_mapping = TileImageMapping(Path(args.tile_mapping))
     png_path = out_dir / "render.png"
@@ -89,7 +94,8 @@ def main() -> int:
         output_path=png_path,
     )
 
-    print(f"Wrote graph: {graph_output}")
+    print(f"Wrote tile graph: {graph_output}")
+    print(f"Wrote room graph: {room_solver_graph_output}")
     print(f"Wrote render: {png_path}")
     return 0
 

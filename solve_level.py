@@ -9,7 +9,7 @@ from pathlib import Path
 from level_toolkit.dat_parser import DatParseError, parse_dat_level
 from level_toolkit.graph_builder import build_tile_graph
 from level_toolkit.mappings import LevelDataMapping
-from level_toolkit.solver import solve_level_bfs_room, solve_level_bfs_tile
+from level_toolkit.solver import build_room_solver_graph, solve_level_bfs_room, solve_level_bfs_tile
 
 
 def main() -> int:
@@ -65,6 +65,10 @@ def main() -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
     stats_path = out_dir / "solve_stats.json"
     stats_path.write_text(json.dumps(asdict(stats), indent=2), encoding="utf-8")
+    room_solver_graph_path = out_dir / "room_graph.json"
+    room_solver_graph_path.write_text(
+        json.dumps(build_room_solver_graph(parsed, tile_graph), indent=2), encoding="utf-8"
+    )
 
     print(f"Level: {parsed.title} ({location.set_id}:{location.level_number})")
     print(f"Solver: {stats.solver_kind}")
@@ -82,6 +86,7 @@ def main() -> int:
     print(f"Dead-end states: {stats.dead_end_states}")
     print(f"Elapsed: {stats.elapsed_ms:.3f} ms")
     print(f"Wrote stats: {stats_path}")
+    print(f"Wrote room graph: {room_solver_graph_path}")
     return 0
 
 
