@@ -9,7 +9,7 @@ from pathlib import Path
 from level_toolkit.dat_parser import DatParseError, parse_dat_level
 from level_toolkit.graph_builder import build_tile_graph
 from level_toolkit.mappings import LevelDataMapping
-from level_toolkit.solver import solve_level_bfs
+from level_toolkit.solver import solve_level_bfs_room, solve_level_bfs_tile
 
 
 def main() -> int:
@@ -18,6 +18,12 @@ def main() -> int:
     parser.add_argument("--level-number", required=True, type=int, help="Level number")
     parser.add_argument(
         "--ccup-root", default="CCUP", help="Path to CCUP folder containing level_data_mapping.json"
+    )
+    parser.add_argument(
+        "--solver",
+        choices=["room", "tile"],
+        default="room",
+        help="Choose room-based or tile-based solver",
     )
     parser.add_argument("--output", default="outputs", help="Output directory for stats JSON")
     args = parser.parse_args()
@@ -50,7 +56,10 @@ def main() -> int:
         raise SystemExit(f"failed to parse {resolved}: {exc}") from exc
 
     tile_graph = build_tile_graph(parsed)
-    stats = solve_level_bfs(parsed, tile_graph)
+    if args.solver == "tile":
+        stats = solve_level_bfs_tile(parsed, tile_graph)
+    else:
+        stats = solve_level_bfs_room(parsed, tile_graph)
 
     out_dir = Path(args.output) / f"{location.set_id}_{location.level_number}"
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -58,6 +67,7 @@ def main() -> int:
     stats_path.write_text(json.dumps(asdict(stats), indent=2), encoding="utf-8")
 
     print(f"Level: {parsed.title} ({location.set_id}:{location.level_number})")
+    print(f"Solver: {stats.solver_kind}")
     print(f"Solved: {stats.solved}")
     print(f"Total state space (upper bound): {stats.total_state_space_upper_bound}")
     print(f"Reachable paths: {stats.reachable_paths}")
