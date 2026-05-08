@@ -19,6 +19,7 @@ def render_level_png(
     canvas = Image.new("RGBA", (GRID_SIZE * tile_px, GRID_SIZE * tile_px), color=(0, 0, 0, 255))
     draw = ImageDraw.Draw(canvas)
     cache: Dict[int, Optional[Image.Image]] = {}
+    floor_img = _tile_image(0, tile_mapping, docs_sprite_root, tile_px, cache)
 
     for y in range(GRID_SIZE):
         for x in range(GRID_SIZE):
@@ -30,6 +31,10 @@ def render_level_png(
 
             bottom_img = _tile_image(bottom_tile, tile_mapping, docs_sprite_root, tile_px, cache)
             if bottom_img is not None:
+                # Many DAT sprites are meant to sit on floor and contain transparency.
+                # Draw floor under partially transparent sprites to avoid black matte artifacts.
+                if bottom_tile != 0 and floor_img is not None and _has_transparent_pixels(bottom_img):
+                    canvas.alpha_composite(floor_img, (px, py))
                 canvas.alpha_composite(bottom_img, (px, py))
             else:
                 draw.rectangle((px, py, px + tile_px, py + tile_px), fill=_fallback_color(bottom_tile))
@@ -71,3 +76,9 @@ def _tile_image(
 def _fallback_color(tile_id: int) -> Tuple[int, int, int, int]:
     seed = tile_id * 37
     return (40 + (seed % 180), 40 + ((seed * 3) % 180), 40 + ((seed * 7) % 180), 255)
+
+
+def _has_transparent_pixels(image: Image.Image) -> bool:
+    alpha = image.getchannel("A")
+    lo, _hi = alpha.getextrema()
+    return lo < 255

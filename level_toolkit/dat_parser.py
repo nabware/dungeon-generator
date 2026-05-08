@@ -96,12 +96,14 @@ def _parse_single_level_blob(
     chips_required, i = _read_u16(blob, i)
     _map_detail, i = _read_u16(blob, i)
 
-    top_size, i = _read_u16(blob, i)
-    top_encoded = blob[i : i + top_size]
-    i += top_size
+    # In classic DAT level blobs, the first compressed layer is bottom terrain
+    # and the second is top (actors/items). Keep semantic names aligned here.
     bottom_size, i = _read_u16(blob, i)
     bottom_encoded = blob[i : i + bottom_size]
     i += bottom_size
+    top_size, i = _read_u16(blob, i)
+    top_encoded = blob[i : i + top_size]
+    i += top_size
 
     metadata: Dict[str, str] = {}
     if i + 2 <= len(blob):
