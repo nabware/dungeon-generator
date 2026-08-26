@@ -4,9 +4,10 @@ from __future__ import annotations
 import argparse
 import json
 import random
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from pathlib import Path
 
+from level_toolkit.dat_writer import DEFAULT_PASSWORD, export_playable_set
 from level_toolkit.level_renderer import render_level_png
 from level_toolkit.mappings import TileImageMapping
 from level_toolkit.random_level_generator import generate_random_room_layout, layout_to_artifacts
@@ -28,12 +29,28 @@ def main() -> int:
         default="chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files",
         help="Folder where tile image files live",
     )
+    parser.add_argument(
+        "--set-name",
+        default="RANDOM",
+        help="DAT/DAC set name written for Tile World",
+    )
+    parser.add_argument(
+        "--password",
+        default=DEFAULT_PASSWORD,
+        help="Four-letter level password used in the DAT (default PASS)",
+    )
+    parser.add_argument(
+        "--tileworld-sets",
+        default="CCUP/Apps/TileWorld/sets",
+        help="Also copy DAT+DAC into this Tile World sets folder (empty to skip)",
+    )
     args = parser.parse_args()
 
     seed = args.seed if args.seed is not None else random.SystemRandom().randint(0, 2**31 - 1)
     layout = generate_random_room_layout(seed=seed, min_rooms=args.min_rooms, max_rooms=args.max_rooms)
+    level = replace(layout.level, metadata={**layout.level.metadata, "seed": str(seed)})
     artifacts = layout_to_artifacts(layout)
-    artifacts["level"]["metadata"]["seed"] = str(seed)
+    artifacts["level"] = asdict(level)
 
     out_dir = Path(args.output)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -62,10 +79,19 @@ def main() -> int:
     tile_mapping = TileImageMapping(Path(args.tile_mapping))
     png_path = out_dir / "render.png"
     render_level_png(
-        level=layout.level,
+        level=level,
         tile_mapping=tile_mapping,
         docs_sprite_root=Path(args.docs_sprite_root),
         output_path=png_path,
+    )
+
+    sets_dir = Path(args.tileworld_sets) if args.tileworld_sets else None
+    dat_path, dac_path = export_playable_set(
+        out_dir,
+        [level],
+        set_name=args.set_name,
+        password=args.password,
+        tileworld_sets_dir=sets_dir,
     )
 
     print(f"Seed: {seed}")
@@ -74,6 +100,12 @@ def main() -> int:
     print(f"Wrote room graph: {room_graph_path}")
     print(f"Wrote layout debug: {debug_layout_path}")
     print(f"Wrote render: {png_path}")
+    print(f"Wrote DAT: {dat_path}")
+    print(f"Wrote DAC: {dac_path}")
+    print(f"Tile World password: {args.password}")
+    if sets_dir is not None:
+        print(f"Copied set into: {sets_dir}")
+        print("In Tile World, open the RANDOM set (MS rules).")
     return 0
 
 

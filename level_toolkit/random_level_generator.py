@@ -12,7 +12,7 @@ from .solver import build_room_solver_graph
 FLOOR_TILE = 0x00
 WALL_TILE = 0x01
 EXIT_TILE = 0x15
-SOCKET_TILE = 0x21
+SOCKET_TILE = 0x22
 CHIP_TILE = 0x02
 PLAYER_TILE = 0x6C
 BLUE_KEY_TILE = 0x64

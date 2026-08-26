@@ -202,9 +202,9 @@
     },
     "0x21": {
       "exists": true,
-      "image_file": "Socket.png",
-      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Socket.png",
-      "tile_name": "Socket"
+      "image_file": "Thief.png",
+      "image_path": "/home/nabeel/proc-dungeon-generator/chips_challenge_docs/DAT - The Chip's Challenge Wiki - The Chip's Challenge Database that anyone can edit!_files/Thief.png",
+      "tile_name": "Thief"
     },
     "0x22": {
       "exists": true,
