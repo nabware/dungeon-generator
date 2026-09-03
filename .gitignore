@@ -1,3 +1,6 @@
 outputs/
 __pycache__/
 *.pyc
+
+# Local CSC 895 paperwork (may contain student ID / contact info)
+report/context/*.pdf
