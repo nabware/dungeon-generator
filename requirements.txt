@@ -1,1 +1,3 @@
 Pillow
+clingo
+matplotlib

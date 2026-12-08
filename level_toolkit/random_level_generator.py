@@ -14,21 +14,24 @@ WALL_TILE = 0x01
 EXIT_TILE = 0x15
 SOCKET_TILE = 0x22
 CHIP_TILE = 0x02
-PLAYER_TILE = 0x6C
+PLAYER_TILE = 0x6E  # Chip facing south (default start facing)
 BLUE_KEY_TILE = 0x64
 RED_KEY_TILE = 0x65
+GREEN_KEY_TILE = 0x66
 YELLOW_KEY_TILE = 0x67
 BLUE_LOCK_TILE = 0x16
 RED_LOCK_TILE = 0x17
+GREEN_LOCK_TILE = 0x18
 YELLOW_LOCK_TILE = 0x19
 
-KEY_TILES = (BLUE_KEY_TILE, RED_KEY_TILE, YELLOW_KEY_TILE)
-LOCK_TILES = (BLUE_LOCK_TILE, RED_LOCK_TILE, YELLOW_LOCK_TILE)
+KEY_TILES = (BLUE_KEY_TILE, RED_KEY_TILE, GREEN_KEY_TILE, YELLOW_KEY_TILE)
+LOCK_TILES = (BLUE_LOCK_TILE, RED_LOCK_TILE, GREEN_LOCK_TILE, YELLOW_LOCK_TILE)
 KEY_LOCK_PAIRS = (
     (BLUE_KEY_TILE, BLUE_LOCK_TILE),
     (RED_KEY_TILE, RED_LOCK_TILE),
     (YELLOW_KEY_TILE, YELLOW_LOCK_TILE),
 )
+GREEN_KEY_LOCK = (GREEN_KEY_TILE, GREEN_LOCK_TILE)
 
 
 @dataclass(frozen=True)
@@ -168,6 +171,57 @@ def _build_topology_plan(rng: random.Random, target_rooms: int) -> TopologyPlan:
     )
 
 
+def place_tree_rooms(
+    rng: random.Random,
+    *,
+    root_id: int,
+    parent_by_room_id: Dict[int, int],
+    room_ids: Sequence[int],
+    exit_room_ids: Sequence[int],
+    sizes: Dict[int, Tuple[int, int]],
+) -> List[GeneratedRoom]:
+    """Place rooms by walking a parent tree from `root_id` with a one-tile gap."""
+    order = _tree_bfs_order(root_id, parent_by_room_id, room_ids)
+    rooms: List[GeneratedRoom] = []
+    room_by_id: Dict[int, GeneratedRoom] = {}
+    exit_set = set(exit_room_ids)
+
+    root_w, root_h = sizes[root_id]
+    root_rect = _random_in_bounds_rect(rng, root_w, root_h)
+    if root_rect is None:
+        return []
+    root_x, root_y = root_rect
+    root_room = _make_room(root_id, root_x, root_y, root_w, root_h, root_id in exit_set)
+    rooms.append(root_room)
+    room_by_id[root_id] = root_room
+
+    for room_id in order[1:]:
+        parent_id = parent_by_room_id.get(room_id)
+        parent = room_by_id.get(parent_id) if parent_id is not None else None
+        if parent is None:
+            return []
+        w, h = sizes[room_id]
+        placed = False
+        occupancy = _occupancy_from_rooms(rooms)
+        for _ in range(160):
+            rect = _random_adjacent_rect(rng, parent, w, h)
+            if rect is None:
+                continue
+            x, y = rect
+            if _rect_collides_with_padding(occupancy, x, y, w, h, padding=1):
+                continue
+            room = _make_room(room_id, x, y, w, h, room_id in exit_set)
+            rooms.append(room)
+            room_by_id[room_id] = room
+            placed = True
+            break
+        if not placed:
+            return []
+    if len(rooms) != len(order):
+        return []
+    return rooms
+
+
 def _place_rooms(
     rng: random.Random, target_rooms: int, parent_by_room_id: Dict[int, int]
 ) -> List[GeneratedRoom]:
@@ -177,15 +231,7 @@ def _place_rooms(
     exit_x = rng.randrange(1, GRID_SIZE - 1)
     exit_y = rng.randrange(1, GRID_SIZE - 1)
     rooms.append(
-        GeneratedRoom(
-            room_id=room_id,
-            x=exit_x,
-            y=exit_y,
-            width=1,
-            height=1,
-            is_exit_room=True,
-            tile_node_ids=(exit_y * GRID_SIZE + exit_x,),
-        )
+        _make_room(room_id, exit_x, exit_y, 1, 1, True)
     )
     room_id += 1
 
@@ -202,49 +248,15 @@ def _place_rooms(
         w = rng.randint(2, 5)
         h = rng.randint(2, 5)
         placed = False
+        occupancy = _occupancy_from_rooms(rooms)
         for _ in range(120):
-            side = rng.choice(("left", "right", "up", "down"))
-            if side == "left":
-                x = parent.x - 1 - w
-                y_min = parent.y - h + 1
-                y_max = parent.y + parent.height - 1
-                y = rng.randint(y_min, y_max)
-            elif side == "right":
-                x = parent.x + parent.width + 1
-                y_min = parent.y - h + 1
-                y_max = parent.y + parent.height - 1
-                y = rng.randint(y_min, y_max)
-            elif side == "up":
-                y = parent.y - 1 - h
-                x_min = parent.x - w + 1
-                x_max = parent.x + parent.width - 1
-                x = rng.randint(x_min, x_max)
-            else:
-                y = parent.y + parent.height + 1
-                x_min = parent.x - w + 1
-                x_max = parent.x + parent.width - 1
-                x = rng.randint(x_min, x_max)
-
-            if x < 1 or y < 1 or x + w >= GRID_SIZE - 1 or y + h >= GRID_SIZE - 1:
+            rect = _random_adjacent_rect(rng, parent, w, h)
+            if rect is None:
                 continue
-            occupancy = _occupancy_from_rooms(rooms)
+            x, y = rect
             if _rect_collides_with_padding(occupancy, x, y, w, h, padding=1):
                 continue
-
-            tile_ids = tuple(
-                (yy * GRID_SIZE + xx) for yy in range(y, y + h) for xx in range(x, x + w)
-            )
-            rooms.append(
-                GeneratedRoom(
-                    room_id=next_room_id,
-                    x=x,
-                    y=y,
-                    width=w,
-                    height=h,
-                    is_exit_room=False,
-                    tile_node_ids=tile_ids,
-                )
-            )
+            rooms.append(_make_room(next_room_id, x, y, w, h, False))
             room_by_id[next_room_id] = rooms[-1]
             placed = True
             break
@@ -257,6 +269,88 @@ def _place_rooms(
         failed_placements = 0
 
     return rooms
+
+
+def _make_room(room_id: int, x: int, y: int, w: int, h: int, is_exit: bool) -> GeneratedRoom:
+    tile_ids = tuple((yy * GRID_SIZE + xx) for yy in range(y, y + h) for xx in range(x, x + w))
+    return GeneratedRoom(
+        room_id=room_id,
+        x=x,
+        y=y,
+        width=w,
+        height=h,
+        is_exit_room=is_exit,
+        tile_node_ids=tile_ids,
+    )
+
+
+def _tree_bfs_order(
+    root_id: int, parent_by_room_id: Dict[int, int], room_ids: Sequence[int]
+) -> List[int]:
+    children: Dict[int, List[int]] = {rid: [] for rid in room_ids}
+    for child, parent in parent_by_room_id.items():
+        if child == parent:
+            continue
+        children.setdefault(parent, []).append(child)
+        children.setdefault(child, [])
+    order: List[int] = []
+    seen = {root_id}
+    q = deque([root_id])
+    while q:
+        current = q.popleft()
+        order.append(current)
+        for nxt in children.get(current, []):
+            if nxt in seen:
+                continue
+            seen.add(nxt)
+            q.append(nxt)
+    return order
+
+
+def _random_in_bounds_rect(rng: random.Random, w: int, h: int) -> Tuple[int, int] | None:
+    max_x = GRID_SIZE - 2 - w
+    max_y = GRID_SIZE - 2 - h
+    if max_x < 1 or max_y < 1:
+        return None
+    return rng.randint(1, max_x), rng.randint(1, max_y)
+
+
+def _random_adjacent_rect(
+    rng: random.Random, parent: GeneratedRoom, w: int, h: int
+) -> Tuple[int, int] | None:
+    side = rng.choice(("left", "right", "up", "down"))
+    if side == "left":
+        x = parent.x - 1 - w
+        y_min = parent.y - h + 1
+        y_max = parent.y + parent.height - 1
+        if y_min > y_max:
+            return None
+        y = rng.randint(y_min, y_max)
+    elif side == "right":
+        x = parent.x + parent.width + 1
+        y_min = parent.y - h + 1
+        y_max = parent.y + parent.height - 1
+        if y_min > y_max:
+            return None
+        y = rng.randint(y_min, y_max)
+    elif side == "up":
+        y = parent.y - 1 - h
+        x_min = parent.x - w + 1
+        x_max = parent.x + parent.width - 1
+        if x_min > x_max:
+            return None
+        x = rng.randint(x_min, x_max)
+    else:
+        y = parent.y + parent.height + 1
+        x_min = parent.x - w + 1
+        x_max = parent.x + parent.width - 1
+        if x_min > x_max:
+            return None
+        x = rng.randint(x_min, x_max)
+
+    if x < 1 or y < 1 or x + w >= GRID_SIZE - 1 or y + h >= GRID_SIZE - 1:
+        return None
+    return x, y
 
 
 def _build_level_from_rooms(

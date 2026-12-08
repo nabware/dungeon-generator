@@ -1,0 +1,11 @@
+Suggested caption wording for Figures 3, 6, 8, and 10 (adapt sample ID)
+
+Solid arrows are room connections (`leads_to`). Dashed arrows are key→lock
+requirements (`needed_for`); a key and its matching lock share one color
+(blue, red, yellow, or green). Lock nodes use a double outline; keys use a
+single outline. Matching colors are not a substitute for the labels.
+
+Example:
+Figure 3. Progression graph for shared-space sample `asp/natural/1`. Solid
+arrows are room connections; dashed arrows are key→lock requirements. Lock
+nodes have a double outline. Corresponds to the packed map in Figure 4.

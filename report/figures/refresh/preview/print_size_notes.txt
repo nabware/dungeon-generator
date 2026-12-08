@@ -1,0 +1,11 @@
+fig14a_generation_time_sequential.png: source 1880x1798px → print preview 975x932px
+fig14b_generation_time_six_worker.png: source 1880x1798px → print preview 975x932px
+fig01_pipeline.png: source 1571x1353px → print preview 975x839px
+fig12_mission_map_heatmap.png: source 1926x3004px → print preview 975x1520px
+fig15_graph_solver.png: source 1878x3990px → print preview 975x2071px
+fig02_chips_challenge_level1.png: source 2062x1846px → print preview 975x872px
+fig03_asp_natural_1.png: source 2076x2793px → print preview 975x1311px
+fig13_mission_linearity.png: source 1719x2232px → print preview 975x1265px
+fig06_asp_long_spine_2.png: source 1030x2693px → print preview 975x2549px
+fig08_procedural_short_spine_3.png: source 2039x1914px → print preview 975x915px
+fig10_asp_optional_rooms_6.png: source 1748x2422px → print preview 975x1350px

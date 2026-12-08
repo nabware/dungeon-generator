@@ -1,0 +1,38 @@
+digraph G {
+  rankdir=LR;
+  graph [bgcolor="white", pad="0.08", nodesep="0.20", ranksep="0.30", splines=true, fontname="Arial"];
+  node [shape=box, style="rounded,filled", fontname="Arial", fontsize=11, margin="0.06,0.04", color="#222222", penwidth=1.1];
+  edge [color="#333333", arrowsize=0.65, penwidth=1.05];
+  "start" [label="start", fillcolor="#42A5F5", fontcolor="#111111"];
+  "empty_room(3)" [label="room 3", fillcolor="#ECEFF1", fontcolor="#111111"];
+  "empty_room(9)" [label="room 9", fillcolor="#ECEFF1", fontcolor="#111111"];
+  "empty_room(14)" [label="room 14", fillcolor="#ECEFF1", fontcolor="#111111"];
+  "empty_room(7)" [label="room 7", fillcolor="#ECEFF1", fontcolor="#111111"];
+  "color_lock(3)" [label="yellow lock", fillcolor="#F9A825", fontcolor="#111111", peripheries=2];
+  "empty_room(4)" [label="room 4", fillcolor="#ECEFF1", fontcolor="#111111"];
+  "optional_room(2)" [label="optional 2", fillcolor="#FFF59D", fontcolor="#111111"];
+  "empty_room(5)" [label="room 5", fillcolor="#ECEFF1", fontcolor="#111111"];
+  "chip(5)" [label="chip 5", fillcolor="#8D6E63", fontcolor="#FFFFFF"];
+  "chip(8)" [label="chip 8", fillcolor="#8D6E63", fontcolor="#FFFFFF"];
+  "color_key(3)" [label="yellow key", fillcolor="#F9A825", fontcolor="#111111"];
+  "optional_room(1)" [label="optional 1", fillcolor="#FFF59D", fontcolor="#111111"];
+  "socket" [label="socket", fillcolor="#8E24AA", fontcolor="#FFFFFF"];
+  "chip(10)" [label="chip 10", fillcolor="#8D6E63", fontcolor="#FFFFFF"];
+  "exit" [label="exit", fillcolor="#EC407A", fontcolor="#FFFFFF"];
+  "chip(8)" -> "chip(10)";
+  "color_lock(3)" -> "optional_room(2)";
+  "empty_room(14)" -> "empty_room(7)";
+  "empty_room(3)" -> "empty_room(9)";
+  "empty_room(4)" -> "empty_room(5)";
+  "empty_room(5)" -> "chip(5)";
+  "empty_room(5)" -> "chip(8)";
+  "empty_room(5)" -> "color_key(3)";
+  "empty_room(5)" -> "optional_room(1)";
+  "empty_room(5)" -> "socket";
+  "empty_room(7)" -> "color_lock(3)";
+  "empty_room(7)" -> "empty_room(4)";
+  "empty_room(9)" -> "empty_room(14)";
+  "socket" -> "exit";
+  "start" -> "empty_room(3)";
+  "color_key(3)" -> "color_lock(3)" [style=dashed, color="#F9A825", constraint=false, arrowsize=0.6, penwidth=1.3];
+}

@@ -1,0 +1,11 @@
+Figure 14 is split into two subfigures so sequential and six-worker timing
+remain readable at print width. Do not renumber Figure 15.
+
+Figure 14a. Sequential generation-time distributions (one process on an idle
+machine). ECDFs with 95% DKW bands; median markers with 95% bootstrap intervals.
+
+Figure 14b. Main-run generation-time distributions (6 worker processes). Same
+construction as Figure 14a on the 1,000-graph-per-cell main sample.
+
+In-text: refer to “Figures 14a and 14b” (or “Figure 14”) for generation time;
+keep Figure 15 for the graph-solver workload summary.

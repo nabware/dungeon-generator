@@ -1,0 +1,38 @@
+digraph G {
+  rankdir=TB;
+  graph [bgcolor="white", pad="0.12", nodesep="0.32", ranksep="0.38", splines=true];
+  node [shape=box, style="rounded,filled", fontname="Arial", fontsize=12, margin="0.08,0.05", color="#1f2933"];
+  edge [color="#1f2933", arrowsize=0.7, penwidth=1.1];
+  "start" [label="start", fillcolor="#81c784"];
+  "empty_room(3)" [label="room 3", fillcolor="#eceff1"];
+  "empty_room(9)" [label="room 9", fillcolor="#eceff1"];
+  "empty_room(14)" [label="room 14", fillcolor="#eceff1"];
+  "empty_room(7)" [label="room 7", fillcolor="#eceff1"];
+  "color_lock(3)" [label="yellow lock", fillcolor="#e57373"];
+  "empty_room(4)" [label="room 4", fillcolor="#eceff1"];
+  "optional_room(2)" [label="optional 2", fillcolor="#eceff1"];
+  "empty_room(5)" [label="room 5", fillcolor="#eceff1"];
+  "chip(5)" [label="chip 5", fillcolor="#bcaaa4"];
+  "chip(8)" [label="chip 8", fillcolor="#bcaaa4"];
+  "color_key(3)" [label="yellow key", fillcolor="#ffcdd2"];
+  "optional_room(1)" [label="optional 1", fillcolor="#eceff1"];
+  "socket" [label="socket", fillcolor="#ce93d8"];
+  "chip(10)" [label="chip 10", fillcolor="#bcaaa4"];
+  "exit" [label="exit", fillcolor="#ef9a9a"];
+  "chip(8)" -> "chip(10)";
+  "color_lock(3)" -> "optional_room(2)";
+  "empty_room(14)" -> "empty_room(7)";
+  "empty_room(3)" -> "empty_room(9)";
+  "empty_room(4)" -> "empty_room(5)";
+  "empty_room(5)" -> "chip(5)";
+  "empty_room(5)" -> "chip(8)";
+  "empty_room(5)" -> "color_key(3)";
+  "empty_room(5)" -> "optional_room(1)";
+  "empty_room(5)" -> "socket";
+  "empty_room(7)" -> "color_lock(3)";
+  "empty_room(7)" -> "empty_room(4)";
+  "empty_room(9)" -> "empty_room(14)";
+  "socket" -> "exit";
+  "start" -> "empty_room(3)";
+  "color_key(3)" -> "color_lock(3)" [style=dashed, color="#5b6b7c", constraint=false, arrowsize=0.7, penwidth=1.0];
+}

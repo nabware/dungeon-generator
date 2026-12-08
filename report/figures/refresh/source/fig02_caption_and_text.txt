@@ -1,0 +1,17 @@
+Suggested Figure 2 caption
+Figure 2. Chip’s Challenge 1, Level 1 (“Lesson 1”), with a labeled sprite legend.
+The cropped view highlights the playable rooms; the inset shows the full 32×32 board.
+Map and tile sprites from the Chip’s Challenge Wiki (Lesson 1 page and Tile documentation;
+https://wiki.bitbusters.club/Lesson_1 and https://wiki.bitbusters.club/Tile). Pixel art is
+scaled with nearest-neighbor filtering.
+
+Suggested body-text replacement (replaces any sentence that calls Figure 2 a mechanic schematic)
+Figure 2 shows Chip’s Challenge 1 Level 1 with the tile sprites used later in this report:
+the player, chips, colored keys and locks, the chip socket, and the exit. The figure is a
+real level map, not a schematic, and it introduces the vocabulary the generators and solvers
+reuse.
+
+Source credit (for References / caption)
+Chip’s Challenge Wiki. n.d. “Lesson 1.” https://wiki.bitbusters.club/Lesson_1
+Chip’s Challenge Wiki. n.d. “Tile.” https://wiki.bitbusters.club/Tile
+(Existing report reference to the DAT page may remain: https://wiki.bitbusters.club/DAT)
